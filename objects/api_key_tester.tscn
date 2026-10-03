@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3apikeytesterfps"]
+
+[ext_resource type="Script" path="res://scripts/api_key_tester.gd" id="1_main"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 0.6
+height = 1.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+emission_enabled = true
+emission = Color(0.2, 0.2, 0.2, 1)
+emission_energy_multiplier = 1.0
+
+[node name="ApiKeyTester" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="IndicatorMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_1")
+surface_material_override/0 = SubResource("Mat_1")
+
+[node name="ResultLabel3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+text = "Enter API key"
+font_size = 48
+outline_size = 8
+billboard = 1
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 500.0
+offset_bottom = 260.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI"]
+layout_mode = 0
+offset_right = 460.0
+offset_bottom = 220.0
+
+[node name="UrlInput" type="LineEdit" parent="CanvasLayer/UI/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "API endpoint URL (e.g. https://api.example.com/verify)"
+text = "https://httpbin.org/bearer"
+
+[node name="KeyInput" type="LineEdit" parent="CanvasLayer/UI/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Paste API key here"
+secret = true
+
+[node name="TestButton" type="Button" parent="CanvasLayer/UI/VBoxContainer"]
+layout_mode = 2
+text = "Test API Key"
+
+[node name="StatusLabel" type="Label" parent="CanvasLayer/UI/VBoxContainer"]
+layout_mode = 2
+text = "Idle"
+
+[node name="FullscreenButton" type="Button" parent="CanvasLayer/UI/VBoxContainer"]
+layout_mode = 2
+text = "Toggle Fullscreen"

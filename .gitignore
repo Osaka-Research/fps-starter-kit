@@ -1,0 +1,40 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_presets.cfg
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# Kenney ignores
+build/
+# https://github.com/godotengine/godot/issues/82270
+*~*.TMP
+node_modules/
+build/
+dist/
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+apk-out/
+apk-out-*/
+export_web/
+packaging/
+termux-app/
+.idea/
+*.apk
+*.aab
+*.keystore
+*.jks
+__pycache__/
+*.pyc
+.DS_Store
